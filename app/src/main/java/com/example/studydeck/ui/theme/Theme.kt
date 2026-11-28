@@ -1,45 +1,44 @@
 package com.example.studydeck.ui.theme
 
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 
-private val DarkColorScheme = darkColorScheme(
-    primary = DeckPurple80,
-    secondary = DeckPurpleGrey80,
-    tertiary = DeckAccent80
+private val StudyDeckColors = lightColorScheme(
+    primary = Ink,
+    onPrimary = PaperWhite,
+    secondary = InkSoft,
+    onSecondary = PaperWhite,
+    background = Paper,
+    onBackground = Ink,
+    surface = Paper,
+    onSurface = Ink,
+    surfaceVariant = Tile,
+    onSurfaceVariant = Muted,
+    secondaryContainer = Tile,
+    onSecondaryContainer = Ink,
+    outline = Hairline,
+    outlineVariant = Hairline
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = DeckPurple40,
-    secondary = DeckPurpleGrey40,
-    tertiary = DeckAccent40
+// extraSmall is what OutlinedTextField uses, so every text field in the app gets rounded corners
+private val StudyDeckShapes = Shapes(
+    extraSmall = RoundedCornerShape(18.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(20.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(32.dp)
 )
 
 @Composable
-fun StudyDeckTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
+fun StudyDeckTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = StudyDeckColors,
         typography = Typography,
+        shapes = StudyDeckShapes,
         content = content
     )
 }

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">StudyDeck</string>
-    <style name="Theme.StudyDeck" parent="android:Theme.Material.Light.NoActionBar"/>
-</resources>

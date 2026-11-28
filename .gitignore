@@ -8,3 +8,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+/app/build/
+/app/release/
+/app - Copy/
+.idea - Copy/
+
+app/google-services.json

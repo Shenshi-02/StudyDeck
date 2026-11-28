@@ -2,10 +2,12 @@ package com.example.studydeck.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val DeckPurple80 = Color(0xFFD1C4E9)
-val DeckPurpleGrey80 = Color(0xFFB39DDB)
-val DeckAccent80 = Color(0xFFFFF59D)
-
-val DeckPurple40 = Color(0xFF5E35B1)
-val DeckPurpleGrey40 = Color(0xFF7E57C2)
-val DeckAccent40 = Color(0xFFFBC02D)
+// Monochrome palette taken from the StudyDeck UI design
+val Ink = Color(0xFF1C1C1E)
+val InkSoft = Color(0xFF3A3A3C)
+val Paper = Color(0xFFFAFAFB)
+val PaperWhite = Color(0xFFFFFFFF)
+val Blob = Color(0xFFEBEBEF)
+val Tile = Color(0xFFEDEDF1)
+val Hairline = Color(0xFFC7C7CC)
+val Muted = Color(0xFF6B6B73)

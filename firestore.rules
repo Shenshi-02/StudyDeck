@@ -1,0 +1,57 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // existing doc belongs to the user
+    function owns() {
+      return signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // new doc is created with the user's own uid
+    function createsOwn() {
+      return signedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // update must not change the owner
+    function keepsOwner() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+    match /users/{uid} {
+      allow read, create, update, delete: if isOwner(uid);
+    }
+
+    match /subjects/{id} {
+      allow read, delete: if owns();
+      allow create: if createsOwn();
+      allow update: if owns() && keepsOwner();
+    }
+
+    match /decks/{id} {
+      allow read, delete: if owns();
+      allow create: if createsOwn();
+      allow update: if owns() && keepsOwner();
+    }
+
+    match /cards/{id} {
+      allow read, delete: if owns();
+      allow create: if createsOwn();
+      allow update: if owns() && keepsOwner();
+    }
+
+    match /studySessions/{id} {
+      allow read, delete: if owns();
+      allow create: if createsOwn();
+      allow update: if owns() && keepsOwner();
+    }
+  }
+}
